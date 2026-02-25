@@ -97,17 +97,51 @@ All pin assignments are defined in `Nucleo-F070RB-board-config.h`. Modify this f
 ## Project Structure
 
 ```
-├── Core/
-│   ├── Inc/
-│   │   ├── Nucleo-F070RB-board-config.h   # Board-specific pin definitions
-│   │   ├── sx1262.h                        # SX1262 driver header
-│   │   └── main.h
-│   └── Src/
-│       ├── main.c                          # Application entry point
-│       ├── sx1262.c                        # SX1262 driver (Init, Send, Receive)
-│       └── ...
-├── Drivers/                                # STM32 HAL drivers (auto-generated)
-└── README.md
+STM32F070RB_LoRa_sx1262_Tx_Rx/               # Repository root
+│
+├── LoRa_sx1262/                             # STM32CubeIDE project
+│   ├── Core/
+│   │   ├── Inc/
+│   │   │   ├── Nucleo-F070RB-board-config.h  # Board-specific pin & SPI definitions
+│   │   │   ├── gpio.h
+│   │   │   ├── lr_fhss_mac.h
+│   │   │   ├── lr_fhss_v1_base_types.h
+│   │   │   ├── main.h
+│   │   │   ├── spi.h
+│   │   │   ├── stm32f0xx_hal_conf.h
+│   │   │   ├── stm32f0xx_it.h
+│   │   │   ├── sx126x.h                      # SX1262 core driver header
+│   │   │   ├── sx126x_driver_version.h
+│   │   │   ├── sx126x_hal.h                  # HAL abstraction layer header
+│   │   │   ├── sx126x_lr_fhss.h
+│   │   │   ├── sx126x_regs.h                 # SX1262 register definitions
+│   │   │   └── usart.h
+│   │   └── Src/
+│   │       ├── gpio.c
+│   │       ├── lr_fhss_mac.c
+│   │       ├── main.c                        # Application entry point (TX/RX loop)
+│   │       ├── spi.c
+│   │       ├── stm32f0xx_hal_msp.c
+│   │       ├── stm32f0xx_it.c
+│   │       ├── sx126x.c                      # SX1262 core driver (Init, Send, Receive)
+│   │       ├── sx126x_driver_version.c
+│   │       ├── sx126x_hal.c                  # SPI/GPIO HAL bridge for SX1262
+│   │       ├── sx126x_lr_fhss.c
+│   │       ├── syscalls.c                    # printf → UART2 redirect (_write)
+│   │       ├── sysmem.c
+│   │       ├── system_stm32f0xx.c
+│   │       └── usart.c
+│   ├── Drivers/                             # STM32 HAL drivers (auto-generated)
+│   └── ...                                  # CubeIDE project files (.ioc, Makefile, etc.)
+│
+├── DS_SX1261-2_V2_1.pdf                     # Semtech SX1262 datasheet
+├── STM32 Arm.pdf                            # STM32 ARM reference
+├── STM32F070RB-Pindiagram.png               # Nucleo-F070RB pin diagram
+├── reference.pdf                            # Additional reference material
+├── um1724-stm32-nucleo64-boards-...pdf      # Nucleo-64 user manual
+├── um1785-description-of-stm32f0-hal-...pdf # STM32F0 HAL driver description
+├── user manual.pdf                          # User manual
+└── Setup                                    # Setup notes / wiring guide
 ```
 
 ---
