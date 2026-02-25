@@ -310,28 +310,62 @@ void LoRa_Receive(void);
 
 ## Expected Console Output
 
-After a successful flash and boot, the serial terminal should display output similar to the following:
+After a successful flash and boot, the serial terminal (e.g. Termite at **COM6, 115200 bps, 8N1**) will display the initialization sequence followed by an interactive prompt:
 
+**Initialization output:**
 ```
-==============================
-  LoRa SX1262 - STM32F070RB
-==============================
-[INIT] Resetting SX1262...
-[INIT] Setting Standby mode...
-[INIT] Configuring LoRa mode...
-[INIT] Setting frequency: 868 MHz
-[INIT] Setting TX power: 14 dBm
-[INIT] Modulation params: SF7, BW125, CR 4/5
-[INIT] LoRa initialization complete.
-
-[TX] Sending packet: "Hello from STM32"
-[TX] Transmission complete.
-
-[RX] Waiting for packet...
-[RX] Packet received!
-[RX] Payload: "Hello from STM32"
-[RX] RSSI: -65 dBm  |  SNR: 9 dB
+[INFO] lora init!
+[INFO] lora RESET!
+[INFO] lora WAKEUP!
+[INFO] lora STAND-BY!
+[INFO] Setting sx1262 in LoRa mode!......
+[INFO] Setting RF frequency: 868000000 Hz
+[DEBUG] Converted frequency in PLL steps: 0x36400000 (910163968 steps)
+[INFO] RF frequency set successfully.
+[INFO] Setting frequency........!
+[INFO] RF frequency set successfully.
+[INFO] Setting LoRa Params....!
+[INFO] Setting LoRa modulation parameters:
+[INFO] Spreading Factor: SF7
+[INFO] Bandwidth: 125 kHz
+[INFO] Coding Rate: 4/8
+[INFO] LDRO: Disabled
 ```
+
+**Transmit (`tx`) output:**
+```
+Enter "tx" to send data and enter "rx" to receive data: tx
+[DEBUG] Received command: tx
+[INFO] Sending data via LoRa...
+[INFO] Initialized LoRa TX Function..........
+[INFO] Sending DATA..........
+[INFO] Send DATA size of '17': Hello 0123456789
+[DEBUG] IRQ State = 1
+[INFO] Tx is Successful!
+```
+
+**Receive (`rx`) output:**
+```
+Enter "tx" to send data and enter "rx" to receive data: rx
+[DEBUG] Received command: rx
+[INFO] Receiving data via LoRa...
+[INFO] Lora RX Function initialised.....
+Here:
+RX Timeout, restarting...
+[INFO] Lora RX Function initialised.....
+Here:
+[DEBUG] IRQ State = 2
+Received (5 bytes): hello
+```
+
+**Invalid command output:**
+```
+[ERROR] Invalid command! Please enter "tx" or "rx".
+```
+
+> The firmware accepts interactive commands over UART. Type `tx` to transmit the hardcoded payload or `rx` to enter receive mode and listen for an incoming packet. If no packet arrives within the timeout window, the RX function automatically restarts.
+
+
 
 > Actual values will vary based on your LoRa configuration, antenna quality, and distance between nodes.
 
